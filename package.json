@@ -6,12 +6,26 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
-    "@cap-js/postgres": "^1.14.2",
+    "18": "^0.0.0",
+    "@cap-js/postgres": "^2.1.3",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4.4.0",
+    "@sap-cloud-sdk/resilience": "^4.4.0",
     "@sap/cds": "^9.6.4",
-    "express": "^4"
+    "@sap/xssec": "^4",
+    "express": "^4",
+    "pg": "^8.18.0"
+  },
+  "engines": {
+    "node": "18.20.x"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^9.7.0",
+    "cds-plugin-ui5": "^0.13.0"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch-kitchen": "cds watch --open com.satinfotech.cloudapps.kitchen/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "cds": {
     "requires": {
@@ -20,7 +34,33 @@
         "pool": {
           "max": 20
         }
+      },
+      "auth": {
+        "[production]": {
+          "strategy": "JWT"
+        },
+        "[test]": {
+          "strategy": "mock"
+        }
+      },
+      "API_PRODUCT_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_PRODUCT_SRV",
+        "csrf": true,
+        "crsfInBatch": true,
+        "[production]": {
+          "credentials": {
+            "destination": "S4HANA",
+            "path": "/sap/opu/odata/sap/API_PRODUCT_SRV"
+          }
+        }
       }
     }
-  }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/kitchen"
+  ]
 }
