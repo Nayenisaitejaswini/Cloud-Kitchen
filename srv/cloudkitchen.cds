@@ -15,7 +15,8 @@ service CloudKitchen @(requires: 'authenticated-user') {
         ProductType,
         BaseUnit,
         ProductGroup,
-        to_Description
+        to_Description,
+        null as ProductDescription: String(90)
     };
 
 
